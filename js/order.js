@@ -18,10 +18,13 @@ function removeFromOrder(index) {
   renderOrder();
 }
 
+function getOrderTotal() {
+    return order.reduce((sum, item) => sum + item.price, 0);
+}
+
 // Ritar upp beställningen och räknar ut totalen
 function renderOrder() {
   orderList.innerHTML = "";
-  let total = 0;
 
   if (order.length === 0) {
     orderMessage.textContent = "Din beställning är tom – lägg till något gott från menyn!";
@@ -46,11 +49,9 @@ function renderOrder() {
 
     li.append(text, removeButton);
     orderList.append(li);
-
-    total = total + item.price;
   });
 
-  orderTotal.textContent = "Totalt: " + total + " kr";
+  orderTotal.textContent = "Totalt: " + getOrderTotal() + " kr";
 }
 
 placeOrderButton.addEventListener("click", () => {
@@ -59,7 +60,13 @@ placeOrderButton.addEventListener("click", () => {
     return;
   }
 
-  orderMessage.textContent = "Tack för din beställning!";
+  const serving = document.querySelector('input[name="serving"]:checked').value;
+  const total = getOrderTotal();
+
+  order.length = 0;
+  renderOrder();
+
+  orderMessage.textContent = `Tack! Din beställning (${serving}) på ${total} kr är mottagen.`;
 });
 
 clearOrder.addEventListener("click", () => {
