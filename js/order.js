@@ -22,6 +22,12 @@ function renderOrder() {
   orderList.innerHTML = "";
   let total = 0;
 
+  if (order.length === 0) {
+    orderMessage.textContent = "Din beställning är tom – lägg till något gott från menyn!";
+  } else {
+    orderMessage.textContent = "";
+  }
+
   orderCount.textContent = order.length;
 
   order.forEach((item, index) => {
