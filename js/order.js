@@ -3,6 +3,7 @@ const orderTotal = document.querySelector("#order-total");
 const orderCount = document.querySelector("#order-count");
 const placeOrderButton = document.querySelector("#place-order");
 const orderMessage = document.querySelector("#order-message");
+const clearOrder = document.querySelector("#clear-order");
 
 // Allt som ligger i beställningen just nu
 let order = [];
@@ -54,4 +55,9 @@ function renderOrder() {
 
 placeOrderButton.addEventListener("click", () => {
   orderMessage.textContent = "Tack för din beställning!";
+});
+
+clearOrder.addEventListener("click", () => {
+  order.length = 0;
+  renderOrder();
 });
