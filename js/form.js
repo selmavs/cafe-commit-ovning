@@ -8,11 +8,27 @@ const formError = document.querySelector("#form-error");
 addForm.addEventListener("submit", (e) => {
   e.preventDefault();
 
+  const name = nameInput.value.trim();
+
+  if (name === "") {
+    formError.textContent = "Ange ett namn.";
+    return;
+  }
+
+  const price = Number(priceInput.value);
+
+  if (isNaN(price) || price <= 0) {
+    formError.textContent = "Ange ett giltigt pris.";
+    return;
+  }
+
+  formError.textContent = "";
+
   const newItem = {
     id: menu.length + 1,
-    name: nameInput.value,
+    name: name,
     category: categoryInput.value,
-    price: Number(priceInput.value),
+    price: price,
     vegetarian: vegetarianInput.checked,
     rating: 0,
     allergens: [],
