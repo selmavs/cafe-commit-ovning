@@ -9,7 +9,6 @@ let order = [];
 
 function addToOrder(item) {
   order.push(item);
-  orderCount.textContent = order.length;
   renderOrder();
 }
 
@@ -22,6 +21,8 @@ function removeFromOrder(index) {
 function renderOrder() {
   orderList.innerHTML = "";
   let total = 0;
+
+  orderCount.textContent = order.length;
 
   order.forEach((item, index) => {
     const li = document.createElement("li");
