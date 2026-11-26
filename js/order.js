@@ -25,6 +25,16 @@ function removeFromOrder(index) {
   renderOrder();
 }
 
+function changeQuantity(index, change) {
+  order[index].quantity += change;
+
+  if (order[index].quantity <= 0) {
+    order.splice(index, 1);
+  }
+
+  renderOrder();
+}
+
 function getOrderTotal() {
   return order.reduce((sum, row) => sum + row.item.price * row.quantity, 0);
 }
@@ -52,13 +62,25 @@ function renderOrder() {
     const text = document.createElement("span");
     text.textContent = `${row.quantity} x ${row.item.name} - ${row.item.price * row.quantity} kr`;
 
+    const plusButton = document.createElement("button");
+    plusButton.textContent = "+";
+    plusButton.addEventListener("click", () => {
+        changeQuantity(index, 1);
+    });
+
+    const minusButton = document.createElement("button");
+    minusButton.textContent = "-";
+    minusButton.addEventListener("click", () => {
+      changeQuantity(index, -1);
+    });
+
     const removeButton = document.createElement("button");
     removeButton.textContent = "Ta bort";
     removeButton.addEventListener("click", () => {
       removeFromOrder(index);
     });
 
-    li.append(text, removeButton);
+    li.append(text, plusButton, minusButton, removeButton);
     orderList.append(li);
   });
 
