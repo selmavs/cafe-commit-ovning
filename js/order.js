@@ -9,7 +9,14 @@ const clearOrder = document.querySelector("#clear-order");
 let order = [];
 
 function addToOrder(item) {
-  order.push(item);
+  const existing = order.find((row) => row.item.name === item.name);
+
+  if (existing) {
+    existing.quantity++;
+  } else {
+    order.push({ item: item, quantity: 1 });
+  }
+
   renderOrder();
 }
 
@@ -19,7 +26,11 @@ function removeFromOrder(index) {
 }
 
 function getOrderTotal() {
-    return order.reduce((sum, item) => sum + item.price, 0);
+  return order.reduce((sum, row) => sum + row.item.price * row.quantity, 0);
+}
+
+function getItemCount() {
+  return order.reduce((sum, row) => sum + row.quantity, 0);
 }
 
 // Ritar upp beställningen och räknar ut totalen
@@ -32,14 +43,14 @@ function renderOrder() {
     orderMessage.textContent = "";
   }
 
-  orderCount.textContent = order.length;
+  orderCount.textContent = getItemCount();
 
-  order.forEach((item, index) => {
+  order.forEach((row, index) => {
     const li = document.createElement("li");
     li.classList.add("order-row");
 
     const text = document.createElement("span");
-    text.textContent = item.name + " – " + item.price + " kr";
+    text.textContent = `${row.quantity} x ${row.item.name} - ${row.item.price * row.quantity} kr`;
 
     const removeButton = document.createElement("button");
     removeButton.textContent = "Ta bort";
