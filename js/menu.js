@@ -56,6 +56,11 @@ function createMenuCard(item) {
 function renderMenu(items) {
   menuList.innerHTML = "";
 
+  if (items.length === 0) {
+    menuList.textContent = "Inga rätter matchar dina filter."
+    return;
+  }
+
   items.forEach((item) => {
     const card = createMenuCard(item);
     menuList.append(card);
