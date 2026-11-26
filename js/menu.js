@@ -22,13 +22,23 @@ function createMenuCard(item) {
   rating.classList.add("menu-rating");
   rating.textContent = "Betyg: " + item.rating;
 
-  li.append(category, name, price, rating);
+  const badges = document.createElement("div");
+  badges.classList.add("badges");
+
+  li.append(category, name, price, rating, badges);
 
   if (item.vegetarian === true) {
     const badge = document.createElement("span");
     badge.classList.add("badge", "badge-veg");
     badge.textContent = "Vegetarisk";
-    li.append(badge);
+    badges.append(badge);
+  }
+
+  if (item.rating >= 4.5) {
+    const ratingBadge = document.createElement("span");
+    ratingBadge.classList.add("badge", "badge-popular");
+    ratingBadge.textContent = "Populär";
+    badges.append(ratingBadge);
   }
 
   const button = document.createElement("button");
