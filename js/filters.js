@@ -1,5 +1,7 @@
 const vegOnly = document.querySelector("#veg-only");
 const searchInput = document.querySelector("#search");
+const maxPrice = document.querySelector("#max-price");
+const maxPriceValue = document.querySelector("#max-price-value");
 
 // Här ska filtreringen och sorteringen in.
 // getVisibleItems() bestämmer VILKA rätter som visas – och i vilken ORDNING.
@@ -23,6 +25,9 @@ function getVisibleItems() {
     items = items.filter((item) => item.name.toLowerCase().includes(searchText));
   }
 
+  const priceLimit = Number(maxPrice.value);
+  items = items.filter((item) => item.price <= priceLimit);
+
   return items;
 }
 
@@ -30,8 +35,10 @@ function getVisibleItems() {
 function updateMenu() {
   const items = getVisibleItems();
   renderMenu(items);
+  maxPriceValue.textContent = maxPrice.value;
 }
 
 categoryFilter.addEventListener("change", updateMenu);
 vegOnly.addEventListener("change", updateMenu);
 searchInput.addEventListener("input", updateMenu);
+maxPrice.addEventListener("input", updateMenu);
