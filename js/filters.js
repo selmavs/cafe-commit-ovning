@@ -1,4 +1,5 @@
 const vegOnly = document.querySelector("#veg-only");
+const searchInput = document.querySelector("#search");
 
 // Här ska filtreringen och sorteringen in.
 // getVisibleItems() bestämmer VILKA rätter som visas – och i vilken ORDNING.
@@ -16,6 +17,12 @@ function getVisibleItems() {
     items = items.filter((item) => item.vegetarian === true);
   }
 
+  const searchText = searchInput.value.trim().toLowerCase();
+
+  if (searchText !== "") {
+    items = items.filter((item) => item.name.toLowerCase().includes(searchText));
+  }
+
   return items;
 }
 
@@ -27,3 +34,4 @@ function updateMenu() {
 
 categoryFilter.addEventListener("change", updateMenu);
 vegOnly.addEventListener("change", updateMenu);
+searchInput.addEventListener("input", updateMenu);
