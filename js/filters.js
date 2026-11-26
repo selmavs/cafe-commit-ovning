@@ -1,3 +1,5 @@
+const vegOnly = document.querySelector("#veg-only");
+
 // Här ska filtreringen och sorteringen in.
 // getVisibleItems() bestämmer VILKA rätter som visas – och i vilken ORDNING.
 function getVisibleItems() {
@@ -10,6 +12,10 @@ function getVisibleItems() {
     items = items.filter((item) => item.category === category);
   }
 
+  if (vegOnly.checked) {
+    items = items.filter((item) => item.vegetarian === true);
+  }
+
   return items;
 }
 
@@ -20,3 +26,4 @@ function updateMenu() {
 }
 
 categoryFilter.addEventListener("change", updateMenu);
+vegOnly.addEventListener("change", updateMenu);
