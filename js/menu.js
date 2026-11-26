@@ -20,7 +20,23 @@ function createMenuCard(item) {
 
   const rating = document.createElement("p");
   rating.classList.add("menu-rating");
-  rating.textContent = "Betyg: " + item.rating;
+
+  if (item.rating === 0) {
+    rating.textContent = "Inga betyg än";
+  } else {
+    const roundedRating = Math.round(item.rating);
+    let stars = "";
+
+    for (let i = 0; i < 5; i++) {
+      if (i < roundedRating) {
+        stars += "★";
+      } else {
+        stars += "☆";
+      }
+    }
+
+    rating.textContent = `${stars} ${item.rating}`;
+  }
 
   const badges = document.createElement("div");
   badges.classList.add("badges");
