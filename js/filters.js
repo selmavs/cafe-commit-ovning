@@ -4,6 +4,7 @@ const maxPrice = document.querySelector("#max-price");
 const maxPriceValue = document.querySelector("#max-price-value");
 const resultCount = document.querySelector("#result-count");
 const sortSelect = document.querySelector("#sort");
+const resetFiltersBtn = document.querySelector("#reset-filters");
 
 // Här ska filtreringen och sorteringen in.
 // getVisibleItems() bestämmer VILKA rätter som visas – och i vilken ORDNING.
@@ -56,3 +57,14 @@ vegOnly.addEventListener("change", updateMenu);
 searchInput.addEventListener("input", updateMenu);
 maxPrice.addEventListener("input", updateMenu);
 sortSelect.addEventListener("change", updateMenu);
+
+resetFiltersBtn.addEventListener("click", () => {
+  searchInput.value = "";
+  categoryFilter.value = "alla";
+  sortSelect.value = "standard";
+  maxPrice.value = 80;
+  maxPriceValue.textContent = 80;
+  vegOnly.checked = false;
+
+  updateMenu();
+});
