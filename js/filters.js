@@ -2,6 +2,7 @@ const vegOnly = document.querySelector("#veg-only");
 const searchInput = document.querySelector("#search");
 const maxPrice = document.querySelector("#max-price");
 const maxPriceValue = document.querySelector("#max-price-value");
+const resultCount = document.querySelector("#result-count");
 
 // Här ska filtreringen och sorteringen in.
 // getVisibleItems() bestämmer VILKA rätter som visas – och i vilken ORDNING.
@@ -36,6 +37,7 @@ function updateMenu() {
   const items = getVisibleItems();
   renderMenu(items);
   maxPriceValue.textContent = maxPrice.value;
+  resultCount.textContent = `Visar ${items.length} av 18 rätter`;
 }
 
 categoryFilter.addEventListener("change", updateMenu);
