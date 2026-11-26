@@ -3,6 +3,7 @@ const searchInput = document.querySelector("#search");
 const maxPrice = document.querySelector("#max-price");
 const maxPriceValue = document.querySelector("#max-price-value");
 const resultCount = document.querySelector("#result-count");
+const sortSelect = document.querySelector("#sort");
 
 // Här ska filtreringen och sorteringen in.
 // getVisibleItems() bestämmer VILKA rätter som visas – och i vilken ORDNING.
@@ -29,6 +30,12 @@ function getVisibleItems() {
   const priceLimit = Number(maxPrice.value);
   items = items.filter((item) => item.price <= priceLimit);
 
+  if (sortSelect.value === "price-asc") {
+    items.sort((a, b) => a.price - b.price);
+  } else if (sortSelect.value === "price-desc") {
+    items.sort((a, b) => b.price - a.price);
+  }
+
   return items;
 }
 
@@ -44,3 +51,4 @@ categoryFilter.addEventListener("change", updateMenu);
 vegOnly.addEventListener("change", updateMenu);
 searchInput.addEventListener("input", updateMenu);
 maxPrice.addEventListener("input", updateMenu);
+sortSelect.addEventListener("change", updateMenu);
