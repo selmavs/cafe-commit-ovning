@@ -34,6 +34,8 @@ function getVisibleItems() {
     items.sort((a, b) => a.price - b.price);
   } else if (sortSelect.value === "price-desc") {
     items.sort((a, b) => b.price - a.price);
+  } else if (sortSelect.value === "name-asc") {
+    items.sort((a, b) => a.name.localeCompare(b.name, "sv"));
   }
 
   return items;
